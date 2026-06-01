@@ -1,16 +1,160 @@
 # React + Vite
+# Akıllı Kampüs Duyuru ve Bildirim Yönetim Sistemi
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## BİL 3204 - Yazılım Mimari ve Tasarımı Final Projesi
 
-Currently, two official plugins are available:
+### Proje Hakkında
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Bu proje, BİL 3204 Yazılım Mimari ve Tasarımı dersi final ödevi kapsamında geliştirilmiştir.
 
-## React Compiler
+Sistem, üniversite kampüslerinde duyuruların oluşturulmasını, yayınlanmasını ve ilgili kullanıcılara otomatik olarak bildirilmesini sağlamaktadır.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Kullanıcılar farklı roller ve bildirim tercihleri ile sisteme eklenebilmektedir.
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Özellikler
+
+### Kullanıcı Yönetimi
+
+* Öğrenci ekleme
+* Öğretmen ekleme
+* Kullanıcı silme
+* Bildirim tercihi belirleme
+
+Bildirim tercihleri:
+
+* E-posta
+* SMS
+* Mobil Bildirim
+
+---
+
+### Duyuru Yönetimi
+
+* Sınav duyurusu oluşturma
+* Etkinlik duyurusu oluşturma
+* Geçmiş duyuruları görüntüleme
+* Hedef kitle seçerek duyuru yayınlama
+
+Hedef kitle seçenekleri:
+
+* Sadece Öğrenciler
+* Sadece Öğretmenler
+* Tüm Kullanıcılar
+
+---
+
+### Bildirim Sistemi
+
+* E-posta bildirimi
+* SMS bildirimi
+* Mobil bildirim
+
+Yayınlanan duyurular sonucunda ilgili kullanıcılara otomatik bildirim gönderilmektedir.
+
+---
+
+### Kalıcı Veri Saklama
+
+Aşağıdaki veriler Local Storage kullanılarak saklanmaktadır:
+
+* Kullanıcılar
+* Duyurular
+* Bildirim geçmişi
+
+Tarayıcı kapatılsa veya sayfa yenilense bile veriler korunmaktadır.
+
+---
+
+## Kullanılan Tasarım Desenleri
+
+### Observer Pattern
+
+Yeni bir duyuru yayınlandığında ilgili kullanıcıların otomatik olarak bilgilendirilmesi için kullanılmıştır.
+
+Kullanılan sınıflar:
+
+* AnnouncementPublisher
+* Observer
+* StudentObserver
+* TeacherObserver
+
+---
+
+### Factory Pattern
+
+Duyuru ve bildirim nesnelerinin merkezi bir yapı üzerinden oluşturulması için kullanılmıştır.
+
+Kullanılan sınıflar:
+
+#### Duyurular
+
+* AnnouncementFactory
+* ExamAnnouncement
+* EventAnnouncement
+
+#### Bildirimler
+
+* NotificationFactory
+* EmailNotification
+* SMSNotification
+* MobileNotification
+
+---
+
+### Singleton Pattern
+
+Sistemde yalnızca bir adet bildirim merkezi bulunmasını sağlamak amacıyla kullanılmıştır.
+
+Kullanılan sınıf:
+
+* NotificationCenter
+
+---
+
+## Kullanılan Teknolojiler
+
+* React
+* JavaScript
+* Vite
+* Local Storage
+
+---
+
+## Uygulamanın Çalıştırılması
+
+Gerekli paketleri yüklemek için:
+
+```bash
+npm install
+```
+
+Uygulamayı çalıştırmak için:
+
+```bash
+npm run dev
+```
+
+---
+
+## Örnek Senaryo
+
+1. Sisteme kullanıcı eklenir.
+2. Kullanıcıların bildirim tercihleri belirlenir.
+3. Yeni bir duyuru oluşturulur.
+4. Hedef kitle seçilir.
+5. Duyuru yayınlanır.
+6. Observer Pattern ilgili kullanıcıları bilgilendirir.
+7. Notification Factory uygun bildirim nesnesini oluşturur.
+8. Notification Center bildirimleri gönderir.
+9. Bildirim geçmişi kayıt altına alınır.
+
+---
+
+## Geliştirici
+
+
+
+Nusret Öztürk
+
